@@ -23,7 +23,7 @@ Choose sign and verify
 
 == Security
 
-We strongly encourage to create a specific IAM role, attaching a policy for each key to use:
+We strongly encourage to create a specific IAM role, attaching a policy:
 [code,json]
 ----
 {
@@ -37,7 +37,7 @@ We strongly encourage to create a specific IAM role, attaching a policy for each
               "kms:Verify",
               "kms:GetPublicKey"
             ],
-            "Resource": "<your key arn>"
+            "Resource": ["<your keys"]
         }
     ]
 }

@@ -9,7 +9,7 @@ endif::[]
 ifdef::env-github,env-browser[:relfilesuffix:]
 :toc:
 
-= AWS KMS
+= Azure Key Vault
 
 == Key specification
 
