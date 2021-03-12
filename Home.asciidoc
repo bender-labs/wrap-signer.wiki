@@ -1,0 +1,38 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+:source-highlighter: rouge
+endif::[]
+:toc:
+
+= Signer node
+
+In a nutshell, signer node will watch for wrap and unwrap transactions on both ethereum and tezos, will sign given the signer key, and publish the result on IPFS. 
+
+== Requirements
+
+Signer is written in F#, with .NET core.
+
+It requires access to : 
+
+* an archive tezos node. It was tested with an archive node, but it should be working with a full node
+* an archive ethereum node
+* an ipfs node, if possible with --enable-pubsub-experiment --enable-namesys-pubsub
+* a peristent file system
+* Requirements on CPU and RAM are fairly low (it fits on an aws micro instance)
+
+== Installation options
+
+Signer is available as a:
+
+* link:https://hub.docker.com/repository/docker/benderlabs/wrap.signer[Docker image]
+* link:https://github.com/bender-labs/wrap-signer/releases[Self contained .net executables] for several environments
+
+Refer to <<Configuration.asciidoc>> to learn how to configure the signer. 
+
+== Operations
+
+Signer node requires very little maintenance, still, refer to <<Operations.asciidoc>> to know more.
