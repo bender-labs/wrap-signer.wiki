@@ -1,0 +1,49 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+:source-highlighter: rouge
+endif::[]
+ifdef::env-github,env-browser[:relfilesuffix:]
+:toc:
+
+= AWS KMS
+
+It is possible to use the same key for tezos and ethereum of course, but you can also create one for each blockchain.
+
+== Key specification
+
+Curve::
+Secp256k1, identified as `ECC_SECG_P256K1` by aws
+
+Usage::
+Choose sign and verify
+
+== Security
+
+We strongly encourage to create a specific IAM role, attaching a policy for each key to use:
+[code,json]
+----
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "<AMeaningfullName>",
+            "Effect": "Allow",
+            "Action": [
+              "kms:Sign",
+              "kms:Verify",
+              "kms:GetPublicKey"
+            ],
+            "Resource": "<your key arn>"
+        }
+    ]
+}
+----
+
+In case you want to use kms remotely you have to take care of : 
+
+* Very carefully protect your aws credentials, maybe rotating them daily
+* Consider whitelisting your IPs in the roles policies (https://docs.aws.amazon.com/fr_fr/kms/latest/developerguide/policy-conditions.html[more details here])
