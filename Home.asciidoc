@@ -32,8 +32,8 @@ Signer is available as a:
 * link:https://hub.docker.com/repository/docker/benderlabs/wrap.signer[Docker image]
 * link:https://github.com/bender-labs/wrap-signer/releases[Self contained .net executables] for several environments
 
-Refer to xref:Configuration.asciidoc[Configuration] to learn how to configure the signer. 
+Refer to xref:Configuration#[Configuration] to learn how to configure the signer. 
 
 == Operations
 
-Signer node requires very little maintenance, still, refer to xref:Operations.asciidoc[Operations] to know more.
+Signer node requires very little maintenance, still, refer to xref:Operations#[Operations] to know more.
