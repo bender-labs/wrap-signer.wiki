@@ -45,6 +45,7 @@ Signer node requires very little maintenance, still, refer to xref:Operations#[O
 
 * Choose which installation you want to use (docker, or prebuilt binaries)
 * Generate an ipns key : `ipfs key gen <your key name>`
+
 [WARNING]
 ====
 this key is very important, as it is your identifier inside the quorum contract. Make sure backup it in a safe place.
@@ -53,6 +54,7 @@ To export your key :
 And to import it :
 `ipfs key import <your key name> <key file>`
 ====
+
 * configure your signer, according to the <<Configuration#,Configuration guide>>
 ** tezos node configuration
 ** ethereum node configuration
