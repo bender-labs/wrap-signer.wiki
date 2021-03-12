@@ -37,10 +37,6 @@ Signer is available as a:
 
 Refer to xref:Configuration#[Configuration] to learn how to configure the signer. 
 
-== Operations
-
-Signer node requires very little maintenance, still, refer to xref:Operations#[Operations] to know more.
-
 == Quick start
 
 * Choose which installation you want to use (docker, or prebuilt binaries)
@@ -48,7 +44,7 @@ Signer node requires very little maintenance, still, refer to xref:Operations#[O
 
 [WARNING]
 ====
-this key is very important, as it is your identifier inside the quorum contract. Make sure backup it in a safe place.
+this key is very important, as it is your identifier inside the quorum contract. Make sure to backup it in a safe place.
 To export your key :
 `ipfs key export <your key name`
 And to import it :
@@ -60,5 +56,13 @@ And to import it :
 ** ethereum node configuration
 ** ipfs node configuration
 ** signing keys configuration
+* Gives to the contracts administrator (BenderLabs) your quorum member informations. They can be fetched with the <<Operations#,Admin api>> :
+** IPNS public key
+** ethereum signing address
+** tezos signing public key
 
 Signer node exposes an admin API that shouldn't be exposed to the internet. Actually, signer node should be deployed on a server that is not exposed at all, in a private subnet for instance.
+
+== Operations
+
+Signer node requires very little maintenance, still, refer to xref:Operations#[Operations] to know more.

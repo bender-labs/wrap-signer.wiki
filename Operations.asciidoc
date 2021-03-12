@@ -1,0 +1,92 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+:source-highlighter: rouge
+endif::[]
+ifdef::env-github,env-browser[:relfilesuffix:]
+:toc:
+
+= Operations
+
+
+== Backups
+
+The most critical parts to backup are of course :
+* ipns key
+* signing keys
+
+If you use a cloud hsm, make sure to activate some deletion protections, to avoid any miss click. 
+
+Beside that, since a signer can always rebuild its state, given it uses the same keys (signing + ipns), backing up it's local state or its ipfs publications is not mandatory. It's just a matter or rebooting faster in case of data loss on a server. 
+Of course, if you lose your ipfs repository, users won't be able to retrieve your signatures if no node on the network has a copy. That's why BenderLabs runs a instance of `wrap-indexer`, that amongs other thing, will pin all events produced by the quorum. 
+
+
+== Admin API
+
+Signer node exposes a minimal admin api. It is not protected, so make sure not to expose it on the internet:
+
+=== GET /keys
+
+returns keys in use by this signer instance. Usefull to be onboarded as a quorum member, since it contains everything required.
+
+[code,json]
+----
+{
+    "tezosKey":"<tezos public key, in base58>",
+    "ethereumKey": "<ethereum signing address>",
+    "ipnsKey": "<ipfs public key used to publish events>"
+}
+
+----
+
+=== GET /status
+
+returns the signer current status. Can serves as a healtcheck endpoint. 
+
+[code,json]
+----
+{
+    "head": "<CID of last event published>",
+    "tezosLevel": <last tezos level observed>,
+    "ethereumLevel": <lest ethereum level observed>
+}
+----
+
+=== POST /signatures/payment_address
+
+used to signed a change payment address request. 
+By default, minter contract will collect fees for a specific signer under the implicit account associated with its public key. 
+This could prove to be unpractical, and as a mater of fact, we discourage storing assets under this address. 
+
+It is possible to change its payment address, calling the proper endpoint on quorum contract, but it will require a signature coming from its public signing key. 
+Also, the quorum contract expects the new payment address to be the sender address, and there is a replay protection based upon a counter specific to each signer.
+
+Payload, Content-Type=application/json:
+[code,json]
+----
+{
+    "address":"<new payment address. the transaction should be originated from it>",
+    "counter": <current signer counter in quorum contract. Starts at 0, will be incremented each time>
+}
+----
+
+Response: 
+[code,json]
+----
+{ "signature" = "<signature in base58>",
+    "quorum" ={
+        "quorumContract": "<targeted quorum contract>,
+        "chainId": "<targeted chain id>",
+        "minterContract": "<targeted minter contract>"
+    },
+    "parameters":{
+        "counter": <counter used>,
+        "address": "<new payment address>"
+    }
+}
+----
+
+This response can be used then to actually call the quorum contract
