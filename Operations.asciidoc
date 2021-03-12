@@ -21,7 +21,7 @@ The most critical parts to backup are of course :
 
 If you use a cloud hsm, make sure to activate some deletion protections, to avoid any accidental removal. 
 
-Beside that, since a signer can always rebuild its state, given it uses the same keys (signing + ipns), backing up it's local state or its ipfs publications is not mandatory. It's just a matter or rebooting faster in case of data loss on a server. 
+Beside that, since a signer can always rebuild its state, if it still has control of its keys (signing + ipns), backing up its local state or its ipfs repository is not mandatory. It's just a matter of rebooting faster in case of data loss on a server. 
 Of course, if you lose your ipfs repository, users won't be able to retrieve your signatures if no node on the network has a copy. That's why BenderLabs runs a instance of `wrap-indexer`, that amongs other thing, will pin all events produced by the quorum. 
 
 
@@ -45,7 +45,7 @@ returns keys in use by this signer instance. Usefull to be onboarded as a quorum
 
 === GET /status
 
-returns the signer current status. Can serves as a healtcheck endpoint. 
+returns the signer current status. Can serve as a healtcheck endpoint. 
 
 [code,json]
 ----
@@ -63,14 +63,17 @@ By default, minter contract will collect fees for a specific signer under the im
 This could prove to be unpractical, and as a mater of fact, we discourage storing assets under this address. 
 
 It is possible to change its payment address, calling the proper endpoint on quorum contract, but it will require a signature coming from its public signing key. 
-Also, the quorum contract expects the new payment address to be the sender address, and there is a replay protection based upon a counter specific to each signer.
+Also, the quorum contract expects the new payment address to be the `SENDER` address
+To protect against replay attack, quorum contract expect the signed to payload to include a counter, specific to each signer, and incremented with each successfull call.
+
+This process is described in more details in the contract documentation. 
 
 Payload, Content-Type=application/json:
 [code,json]
 ----
 {
-    "address":"<new payment address. the transaction should be originated from it>",
-    "counter": <current signer counter in quorum contract. Starts at 0, will be incremented each time>
+    "address":"<new payment address. Should be the `SENDER` that quorum contract will observe> ",
+    "counter": <current signer counter in quorum contract>
 }
 ----
 

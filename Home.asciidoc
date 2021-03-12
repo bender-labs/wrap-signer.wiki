@@ -13,7 +13,7 @@ ifdef::env-github,env-browser[:relfilesuffix:]
 
 In a nutshell, signer node will watch for wrap and unwrap transactions on both ethereum and tezos, will sign given the signer key, and publish the result on IPFS. 
 
-Events are linked together: each event contains a link to the previous event, and the head of this log is published under an ipns key, specific to each quorum member.
+Events are linked together: each event contains a link to the previous one, and the head of this log is published under an ipns key, specific to each quorum member.
 This ipns key serves also as the quorum member identifier inside the quorum contract. 
 
 Another peace of software, the indexer, is in charge of pinning signers events, as long as providing a convenient api for the dAPP. Anyone can run an indexer, but BenderLabs will maintain the official one, used by the dAPP.
@@ -27,7 +27,7 @@ Signer is written in F#, with .NET core.
 It requires access to : 
 
 * a tezos node. It was tested with an archive node, but it should be working with a full node
-* a ethereum node
+* an ethereum node
 * an ipfs node, if possible with --enable-pubsub-experiment --enable-namesys-pubsub
 * a persistent file system
 * Requirements on CPU and RAM are fairly low (it fits on an aws micro instance)
@@ -60,7 +60,7 @@ And to import it :
 ** ethereum node configuration
 ** ipfs node configuration
 ** signing keys configuration
-* Gives to the contracts administrator (BenderLabs) your quorum member information. They can be fetched with the <<Operations#,Admin api>> :
+* Gives to the contracts administrator (BenderLabs) your quorum member information. They can be fetched with the <<Operations#get-keys,Admin api>> :
 ** IPNS public key
 ** ethereum signing address
 ** tezos signing public key

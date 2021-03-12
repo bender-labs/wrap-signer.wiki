@@ -134,7 +134,7 @@ At which level to begin to search for events
 QuorumContract::
 Address of the quorum contract on tezos. It's the target of minting signatures.
 MinterContract::
-Address of the minter contarct on tezos. It's the target of minting signatures, and it will be watched for unwrapping transactions.
+Address of the minter contract on tezos. It's the target of minting signatures, and it will be watched for unwrapping transactions.
 Node::
 Endpoint::: node address to use
 ChainId::: the expected chainid. The signer will fail if the node's main chain does not match.
@@ -145,11 +145,12 @@ Type of signing strategy to use. Can be one of :
 * Memory
 * AWS
 * Azure
+
 AWS and Azure strategies requires additionnal configuration, listed below
 KeyId:::
 keyId to use for AWS KMS or Azure Vault
 Key:::
-In case of in memory key, base58 encodied private key to use
+In case of in memory key, base58 encoded private key to use
 
 == IPFS block
 
@@ -173,6 +174,8 @@ For instance:
 
 AWS KMS is described in more details <<AWS#,here>>.
 
+Key ids are configured in <<tezos-block>> and <<ethereum-block>>
+
 == Azure block
 
 Signer node will use https://docs.microsoft.com/dotnet/api/azure.identity.defaultazurecredential?view=azure-dotnet[Default azure credentials].
@@ -185,6 +188,8 @@ All you have to configure is the vault uri to use:
 ----
 
 Azure Vault is described in more details <<Azure#,here>>.
+
+Key ids are configured in <<tezos-block>> and <<ethereum-block>>
 
 == Logging block
 
