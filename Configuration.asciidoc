@@ -19,9 +19,9 @@ Signer reads it configuration from several sources :
 * https://docs.microsoft.com/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#environment-variables[environment variables]
 * https://docs.microsoft.com/aspnet/core/fundamentals/configuration/?view=aspnetcore-5.0#command-line-arguments[command line arguments]
 
-Regarding the json source, you can either change the file directly (directly if you use a bare metal distribution, or by mounting it with docker under `/app/appsettings.json`)
+Regarding the json source, you can either change the file shipped with the distribution (directly if you use a bare metal distribution, or by mounting it with docker under `/app/appsettings.json`)
 
-In addition, if you don't want to write a full appsettings.json, you specifiy an additional one via env variables : `CONFIG_BASE_DIR` and `CONFIG_FILE`.
+In addition, if you don't want to write a full appsettings.json, you can specifiy an additional one that will be merged, via env variables : `CONFIG_BASE_DIR` and `CONFIG_FILE`.
 Signer will look for it under `${CONFIG_BASE_DIR}/${CONFIG_FILE}`
 
 On top of that, you can override specific values with env or command line arguments as speficied in the linked documentation above.
@@ -168,6 +168,8 @@ For instance:
   }
 ----
 
+AWS KMS is described in more details <<AWS#,here>>.
+
 == Azure block
 
 Signer node will use https://docs.microsoft.com/dotnet/api/azure.identity.defaultazurecredential?view=azure-dotnet[Default azure credentials].
@@ -178,6 +180,8 @@ All you have to configure is the vault uri to use:
     "KeyVault":"<your vault uri>"
 }
 ----
+
+Azure Vault is described in more details <<Azure#,here>>.
 
 == Logging block
 

@@ -15,10 +15,11 @@ ifdef::env-github,env-browser[:relfilesuffix:]
 == Backups
 
 The most critical parts to backup are of course :
+
 * ipns key
 * signing keys
 
-If you use a cloud hsm, make sure to activate some deletion protections, to avoid any miss click. 
+If you use a cloud hsm, make sure to activate some deletion protections, to avoid any accidental removal. 
 
 Beside that, since a signer can always rebuild its state, given it uses the same keys (signing + ipns), backing up it's local state or its ipfs publications is not mandatory. It's just a matter or rebooting faster in case of data loss on a server. 
 Of course, if you lose your ipfs repository, users won't be able to retrieve your signatures if no node on the network has a copy. That's why BenderLabs runs a instance of `wrap-indexer`, that amongs other thing, will pin all events produced by the quorum. 
@@ -77,7 +78,7 @@ Response:
 [code,json]
 ----
 { "signature" = "<signature in base58>",
-    "quorum" ={
+    "quorum":{
         "quorumContract": "<targeted quorum contract>,
         "chainId": "<targeted chain id>",
         "minterContract": "<targeted minter contract>"
