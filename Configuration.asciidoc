@@ -147,8 +147,10 @@ Type of signing strategy to use. Can be one of :
 * Azure
 
 AWS and Azure strategies requires additionnal configuration, listed below
+
 KeyId:::
 keyId to use for AWS KMS or Azure Vault
+
 Key:::
 In case of in memory key, base58 encoded private key to use
 
