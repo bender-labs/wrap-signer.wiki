@@ -62,11 +62,7 @@ curl -X POST "http://127.0.0.1:5001/api/v0/key/gen?arg=wrap_key"
 this key is very important, as it is your identifier inside the quorum contract. Make sure to backup it in a safe place.
 To export your key :
 
-`ipfs key export <your key name>`
-
-And to import it :
-
-`ipfs key import <your key name> <key file>`
+(todo: how to backup the key from docker)
 
 [NOTE]
 ====
