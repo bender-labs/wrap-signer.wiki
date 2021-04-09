@@ -14,7 +14,7 @@ ifdef::env-github,env-browser[:relfilesuffix:]
 
 This guide will try to show the different steps to run a signer node. 
 
-To simplifies things a little bit, this guides assume that : 
+To simplifies things a little bit, this guide assumes that : 
 
 * A tezos node is already available
 * An ethereum node is already running
@@ -105,7 +105,7 @@ Tezos__Signer__Key=<3>
 IPFS__Endpoint=http://ipfs:5001
 IPFS__KeyName=wrap_key
 ----
-<1> Ethereum node endpoint
+<1> Ethereum node endpoint: eg http://localhost:8545
 <2> Ethereum private key, hex encoded
 <3> Tezos base58 private key. only manages ed25519
 
