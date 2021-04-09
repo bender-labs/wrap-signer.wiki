@@ -1,0 +1,145 @@
+ifdef::env-github[]
+:tip-caption: :bulb:
+:note-caption: :information_source:
+:important-caption: :heavy_exclamation_mark:
+:caution-caption: :fire:
+:warning-caption: :warning:
+:source-highlighter: rouge
+endif::[]
+ifdef::env-github,env-browser[:relfilesuffix:]
+:toc:
+:sectnums:
+
+= Setup guide
+
+This guide will try to show the different steps to run a signer node. 
+
+To simplifies things a little bit, this guides assume that : 
+
+* A tezos node is already available
+* An ethereum node is already running
+* In memory keys will be used 
+* Docker will be used 
+
+== Docker setup
+
+Create a network :
+
+[code]
+----
+docker network create signer
+----
+
+== IPFS 
+
+*Create a volume, to make backups and migrations easier*
+
+[code]
+----
+docker volume create ipfs_volume
+----
+
+*Run ipfs*
+
+[code]
+----
+docker run -d --name ipfs --network="signer" --network-alias=ipfs \
+-v ipfs_volume:/data/ipfs/:rw \
+-p 127.0.0.1:5001:5001 -p 0.0.0.0:4001:4001/tcp -p 0.0.0.0:4001:4001/udp -p 0.0.0.0:8080:8080 \
+ipfs/go-ipfs:v0.8.0 \
+daemon --migrate=true --enable-pubsub-experiment=true --enable-namesys-pubsub=true
+----
+
+*Create an specific key for wrap protocol usage*
+    
+[code]
+----
+curl -X POST "http://127.0.0.1:5001/api/v0/key/gen?arg=wrap_key"
+----
+
+*Backup the key*
+
+this key is very important, as it is your identifier inside the quorum contract. Make sure to backup it in a safe place.
+To export your key :
+
+`ipfs key export <your key name>`
+
+And to import it :
+
+`ipfs key import <your key name> <key file>`
+
+[NOTE]
+====
+There is obviously more to be said about fine tuning an IPFS node. 
+For intance, how to limit bandwith, or not participating in DHT.
+This topics are best covered directly in ipfs doc. 
+
+To mount a specific configuration file for ipfs daemon, you can add this to your docker run command :
+
+--mount type=bind,source=<custom config file path>,target=/data/ipfs/config
+
+====
+
+== Signer node
+
+*Create a docker volume*
+[code]
+----
+docker volume create signer_volume
+----
+
+*Create env file*
+
+Create a file named `signer.env` containing:
+
+[code]
+----
+Ethereum__Node__Endpoint=<1>
+Ethereum__Node__Confirmations=10
+Ethereum__LockingContract=0x0cFa220dDA04DA22754baA1929798ec5E01A3483
+Ethereum__InitialLevel=8203973
+Ethereum__Signer__Key=<2>
+Tezos__QuorumContract=KT1C5ftQmsS41bwS5wQKWRmEhUCyfk6kan2S
+Tezos__MinterContract=KT1RjHY3G7omtaohqnkEqCybQ73BqFeHkZh1
+Tezos__InitialLevel=98541
+Tezos__Node__ChainId=NetXSgo1ZT2DRUG
+Tezos__Node__Endpoint=https://edonet.smartpy.io
+Tezos__Node__Confirmations=10
+Tezos__Signer__Key=<3>
+IPFS__Endpoint=http://ipfs:5001
+IPFS__KeyName=wrap_key
+----
+<1> Ethereum node endpoint
+<2> Ethereum private key, hex encoded
+<3> Tezos base58 private key. only manages ed25519
+
+[NOTE]
+====
+This configuration sample targets edo2net contracts. It way be outdated by the time you will read it.
+====
+
+*Run signer node*
+
+[code]
+----
+docker run -d --name signer_node --network="signer" \
+-v signer_volume:/Data/:rw \
+-p 127.0.0.1:5000:80 \
+--env-file signer.env \
+benderlabs/wrap.signer:v0.3.1
+----
+
+*Extract your quorum member informations*
+
+[code]
+----
+curl http://localhost:5000/keys
+----
+
+== Going further
+
+This was the simplest setup that could possibly work. 
+To dig a little bit deeper, you can :
+
+* try to use a cloud HSM <<AWS#,AWS KMS>> or Azure KMS
+* explore what <<Operations#,operations>> are expected from a quorum member
