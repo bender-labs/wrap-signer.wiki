@@ -8,13 +8,94 @@ ifdef::env-github[]
 endif::[]
 ifdef::env-github,env-browser[:relfilesuffix:]
 :toc:
+:sectnums:
 
 = Azure Key Vault
 
-== Key specification
+This guide will try to cover how to use Azure key vault to sign minting and release operations. 
 
-Curve::
-Secp256k1, identified as `P-256K` by Azure
+This guide will also assume that you want to use Azure Key vault, but run the node in your own infrastructure. 
 
-Usage::
-Sign and verify
+== Create application service and configure its credentials
+
+=== Register application
+Go to Azure active directory, App registrations and register a new application: 
+
+Supported account types::
+Accounts in this organization only
+
+Redirect URI::
+leave blank
+
+Copy the client id, you will need it later on.
+
+=== Create credentials
+
+Inside the create application, go to `Certificates & Secrets`, and add new client secret.
+
+Copy the generated secret.
+
+[WARNING]
+====
+A client secret must have an expiration date, so make sure to setup a reminder to change every now then.
+Alternatively, use a product like Ashicorp Vault to manage secret rotations for you.
+====
+
+== Create Key vault and keys
+
+=== Create key vault
+
+go to `Key Vaults`, and create a new vault
+
+Region::
+Pick a region near your infrastructure
+
+Pricing tier::
+Standard is enough
+
+Access policy::
+Should vault access policy, and a new policy targeting the application principal you created in previous step.
+For key permissions, it should be able to :
+
+* Get keys
+* List keys
+* Verify
+* Sign
+
+Network::
+If you have a fixed IP you will be calling from, setup a firewall rule here, otherwise choose public endpoint
+
+
+Copy the key vault URI, you will need it below.
+
+=== Create one or more keys
+
+A different key can be used for ethereum and tezos, but the same one can also be used. 
+So create one or two keys, depending on what you decide.
+
+Inside your key vault, go to keys, and generate new one.
+
+Name::
+this name will be used later on, so copy it somewhere
+
+Key type::
+EC
+
+Elliptic curve::
+P-256K (this is secp256k1)
+
+== Setup node to use Azure key vault
+
+Change the env file defined in <<Setup#signer-node, Setup>>
+
+[code]
+----
+Ethereum__Signer__Type=Azure
+Ethereum__Signer__KeyId=<the name you specified when you created the key>
+Tezos__Signer_Type=Azure
+Tezos__Signer__KeyId=<the name you specified when you created the key>
+Azure__KeyVault=<Key vault URI you copied previously>
+AZURE_CLIENT_ID=<your app client id, copied above>
+AZURE_TENANT_ID=<this id can be retrieved in Azure active directory dashboard>
+AZURE_CLIENT_SECRET=<the client secret you generated earlier>
+----

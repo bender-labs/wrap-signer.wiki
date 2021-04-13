@@ -22,7 +22,7 @@ This guide will also assume that you want to use AWS KMS, but run the node in yo
 A different key can be used for ethereum and tezos, but the same one can also be used. 
 So create one or two keys, depending on what you decide.
 
-So, connect to your AWS management console, and go to `Key Management Service`.
+Connect to your AWS management console, and go to `Key Management Service`.
 
 [NOTE]
 ====
