@@ -138,5 +138,5 @@ curl http://localhost:5000/keys
 This was the simplest setup that could possibly work. 
 To dig a little bit deeper, you can :
 
-* try to use a cloud HSM <<AWS#,AWS KMS>> or Azure KMS
+* try to use a cloud HSM <<AWS#,AWS KMS>> or <<Azure#,Azure key vault>>
 * explore what <<Operations#,operations>> are expected from a quorum member
