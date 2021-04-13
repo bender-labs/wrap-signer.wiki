@@ -45,6 +45,7 @@ docker volume create ipfs_volume
 ----
 docker run -d --name ipfs --network="signer" --network-alias=ipfs \
 -v ipfs_volume:/data/ipfs/:rw \
+-e IPFS_PROFILE=server \
 -p 127.0.0.1:5001:5001 -p 0.0.0.0:4001:4001/tcp -p 0.0.0.0:4001:4001/udp -p 0.0.0.0:8080:8080 \
 ipfs/go-ipfs:v0.8.0 \
 daemon --migrate=true --enable-pubsub-experiment=true --enable-namesys-pubsub=true
