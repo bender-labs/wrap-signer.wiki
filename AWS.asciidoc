@@ -8,42 +8,117 @@ ifdef::env-github[]
 endif::[]
 ifdef::env-github,env-browser[:relfilesuffix:]
 :toc:
+:sectnums:
 
 = AWS KMS
 
-It is possible to use the same key for tezos and ethereum of course, but you can also create one for each blockchain.
+This guide will try to cover how to use AWS KMS to sign minting and release operations. 
 
-== Key specification
+This guide will also assume that you want to use AWS KMS, but run the node in your own infrastructure. 
 
-Curve::
-Secp256k1, identified as `ECC_SECG_P256K1` by aws
+
+== Create one or more keys
+
+A different key can be used for ethereum and tezos, but the same one can also be used. 
+So create one or two keys, depending on what you decide.
+
+So, connect to your AWS management console, and go to `Key Management Service`.
+
+[NOTE]
+====
+AWS is present in all kind of regions. Pick one that is close to your actual infrastructure location.
+====
+
+In `Customer managed keys`, create a new key according to this spec : 
+
+Key type::
+Asymetric
 
 Usage::
-Choose sign and verify
+Sign and verify
 
-== Security
+Key spec::
+ECC_SECG_P256K1 (this is the Secp256k1 curve)
 
-We strongly encourage to create a specific IAM role, attaching a policy:
+You can leave blank other parts (admin and roles).
+
+Copy the generated ARN. We will use it below
+
+== Create a security policy
+
+Go to `IAM`->`Policies`, and create a new one.
+
+Use the json below as a template. Replace of course the appropriate parts. 
+
+
 [code,json]
 ----
 {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "<AMeaningfullName>",
             "Effect": "Allow",
             "Action": [
               "kms:Sign",
               "kms:Verify",
               "kms:GetPublicKey"
             ],
-            "Resource": ["<your keys"]
+            "Resource": ["<your keys arns"]
         }
     ]
 }
 ----
 
-In case you want to use kms remotely you have to take care of : 
+[IMPORTANT]
+====
+If you have a fix IP in your infrastracture, it's a good idea to change the policy above to whitelist it.
+Add a new statement in policy above
 
-* Very carefully protect your aws credentials, maybe rotating them daily
-* Consider whitelisting your IPs in the roles policies (https://docs.aws.amazon.com/fr_fr/kms/latest/developerguide/policy-conditions.html[more details here])
+[code, json]
+----
+{
+    "Effect": "Deny",
+    "Resource": ["<your keys arns"],
+    "Condition": {
+        "NotIpAddress": {
+            "aws:SourceIp":["<your ips addresses>"]
+        }
+    }            
+}
+
+----
+
+https://docs.aws.amazon.com/fr_fr/kms/latest/developerguide/policy-conditions.html[more details here]
+
+====
+
+== Create a user
+
+Back to `IAM`, go to `Users`, and add user: 
+
+* Programmatic access
+* Attach existing policies -> select the policy you just created
+
+Copy the access key id and the secret access key
+
+[IMPORTANT]
+====
+Securing these secrets is obviously, very important.
+Rotating the secret, or even using something like Ashicorp Vault to do it for you is a good idea.
+====
+
+== Setup node to use AWS KMS
+
+Change the env file defined in <<Setup#Signer_node, Setup>>
+
+[code]
+----
+Ethereum__Signer__Type=AWS
+Ethereum__Signer__KeyId=<your aws kws key id>
+Tezos__Signer_Type=AWS
+Tezos__Signer__KeyId=<your aws kws key id>
+AWS_ACCESS_KEY_ID=<aws key id>
+AWS_SECRET_ACCESS_KEY=<aws secret access key>
+AWS_REGION=<the region where the kms key is>
+----
+
