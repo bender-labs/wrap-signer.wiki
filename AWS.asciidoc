@@ -46,7 +46,7 @@ Copy the generated ARN. We will use it below
 
 == Create a security policy
 
-Go to `IAM`->`Policies`, and create a new one.
+Go to `IAM`->``Policies``, and create a new one.
 
 Use the json below as a template. Replace of course the appropriate parts. 
 
@@ -109,7 +109,7 @@ Rotating the secret, or even using something like Ashicorp Vault to do it for yo
 
 == Setup node to use AWS KMS
 
-Change the env file defined in <<Setup#Signer_node, Setup>>
+Change the env file defined in <<Setup#signer_node, Setup>>
 
 [code]
 ----
