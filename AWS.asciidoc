@@ -109,7 +109,7 @@ Rotating the secret, or even using something like Ashicorp Vault to do it for yo
 
 == Setup node to use AWS KMS
 
-Change the env file defined in <<Setup#signer_node, Setup>>
+Change the env file defined in <<Setup#signer-node, Setup>>
 
 [code]
 ----
