@@ -55,7 +55,7 @@ daemon --migrate=true --enable-pubsub-experiment=true --enable-namesys-pubsub=tr
     
 [code]
 ----
-curl -X POST "http://127.0.0.1:5001/api/v0/key/gen?arg=wrap_key"
+docker exec ipfs ipfs key gen wrap_key
 ----
 
 *Backup the key*
@@ -68,7 +68,10 @@ To export your key :
 +
 [code]
 ----
-docker run -ti -v ipfs_volume:/data/ipfs:rw -v "${PWD}":/export ipfs/go-ipfs:v0.8.0 key export -o /export/wrap_key.key wrap_key
+docker run --rm \
+-v ipfs_volume:/data/ipfs:rw \
+-v "${PWD}":/export \
+ipfs/go-ipfs:v0.8.0 key export -o /export/wrap_key.key wrap_key
 ----
 . Backup the `wrap_key.key` file in a safe location
 . Restart ipfs : `docker start ipfs`
