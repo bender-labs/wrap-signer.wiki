@@ -78,7 +78,7 @@ The payload to sign is as follow:
 
 <<##post-signatures-payment_address,Admin api>> exposes an enpoint to produce this signature.
 
-Here is a full step by step guide to change payment address: 
+=== Step by step guide
 
 . Build the signature
 +
