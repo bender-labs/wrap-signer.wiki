@@ -30,7 +30,7 @@ Of course, if you lose your ipfs repository, users won't be able to retrieve you
 By default, fees will be distributed to the implicit account associated with the signer signing key. 
 It's possible to instruct the contract to dispatch fees to another payment address.
 
-Quorum contract exposes an entrypoint `set_signer_payment_address` for this purpose, with a parameter as follow:
+Quorum contract exposes an entrypoint `set_signer_payment_address` for this purpose:
 
 [code]
 ----
@@ -46,13 +46,13 @@ Quorum contract exposes an entrypoint `set_signer_payment_address` for this purp
 <2> Signer's IPFS key (as returned by the `keys` endpoint)
 <3> A signature, described below
 
-The enpoint logic is as followed : the signature will be checked againt the public key associated with this `signer_id`.
+The signature will be checked againt the public key associated with this `signer_id`.
 If the signature is valid, the `sender` address will be used as the new payment address. 
 That way, we check that the caller is both in control of the signer public key, and obviously, the sender private key.
 To prevent replay attack, each signer is associated with a counter that will increment with every call.
 
 
-The payload to sign is as followed:
+The payload to sign is as follow:
 [code]
 ----
 (
@@ -91,7 +91,7 @@ PAYLOAD=`cat <<EOF
 }
 EOF`;
 
-curl -X POST -H "Content-Type: application/json" -d "${PAYLOAD} "http://signer.node:5000/signatures/payment_address;
+curl -X POST -H "Content-Type: application/json" -d "${PAYLOAD}" http://signer.node:5000/signatures/payment_address;
 ----
 <1> New payment address
 <2> Current counter. can be left to 0 the first time around
