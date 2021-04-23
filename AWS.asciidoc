@@ -40,7 +40,9 @@ Sign and verify
 Key spec::
 ECC_SECG_P256K1 (this is the Secp256k1 curve)
 
-You can leave blank other parts (admin and roles).
+You can leave blank other parts (admin and roles), but uncheck `Allow key administrators to delete this key.` in step 3
+
+
 
 Copy the generated ARN. We will use it below
 
@@ -122,3 +124,9 @@ AWS_SECRET_ACCESS_KEY=<aws secret access key>
 AWS_REGION=<the region where the kms key is>
 ----
 
+== OPS considerations
+
+You don't need to backup the key, since the material is managed by AWS itself and you don't have access to it. 
+
+What you have to pay attention to, is to not delete the key accidentally. In practice, it's difficult to do so, 
+because AWS enforces a deletion waiting period. You cannot delete a key without specifying this period, with a minimun of 7 days. 
