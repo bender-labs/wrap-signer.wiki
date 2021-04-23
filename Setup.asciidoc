@@ -63,7 +63,16 @@ curl -X POST "http://127.0.0.1:5001/api/v0/key/gen?arg=wrap_key"
 this key is very important, as it is your identifier inside the quorum contract. Make sure to backup it in a safe place.
 To export your key :
 
-(todo: how to backup the key from docker)
+. The key can can only be backed up if ipfs is not running, so : `docker stop ipfs`
+. Extracts the key:
++
+[code]
+----
+docker run -ti -v ipfs_volume:/data/ipfs:rw -v "${PWD}":/export ipfs/go-ipfs:v0.8.0 key export -o /export/wrap_key.key wrap_key
+----
+. Backup the `wrap_key.key` file in a safe location
+. Restart ipfs : `docker start ipfs`
+
 
 [NOTE]
 ====
@@ -123,7 +132,7 @@ docker run -d --name signer_node --network="signer" \
 -v signer_volume:/Data/:rw \
 -p 127.0.0.1:5000:80 \
 --env-file signer.env \
-benderlabs/wrap.signer:v0.4.0
+benderlabs/wrap.signer:v0.4.4
 ----
 
 *Extract your quorum member informations*
