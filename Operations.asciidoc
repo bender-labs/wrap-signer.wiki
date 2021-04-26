@@ -127,7 +127,73 @@ from <Your new payment address> \
 ----
 
 
+== Fees managenent
 
+Minter contract is technically, the owner of all fees generated.
+It keeps an internal ledger to know who is entitled to how. 
+This ledger is updated in different ways: 
+* each time a wrap/unwrap occurs, the minter contract increases it own balance
+* each time `distribute_tokens` or `distribute_xtz` is called, minter contract dispatches it balance along signers, dev pool and staking contract
+* each time anyone who owns a balance withdraw its funds
+
+So in a nutshell, only `withdraw_all_tokens`, `withdraw_all_xtz`, `withdraw_token` generate an actual transfer.
+
+An offchain view exists to extract the token amount owned to a given address. 
+To know how many tokens are pending distributon, the same view can used, just passing minter contract address as parameter. 
+
+=== Distribution
+
+Minter contract, when one the distribution endpoint is called, will update to the appropriate amount the ledger of each signer. 
+To do so, it needs to know the current quorum members. That's why these entrypoints are permissioned to a role called `oracle`, in charge of relaying quorum members.
+For now, this role is held by the quorum contract itself, and will just forward what it has in storage. Later on more sofisticated rules could be introduced. 
+
+Since the token list can grow unbounded, tokens to be distributed must be specified as parameter.
+
+So, to trigger a distribution, one must call `distribute_tokens_with_quorum` from the quorum contract. It's permissionless, and accept this parameter: 
+
+[code]
+----
+  (pair %distribute_tokens_with_quorum 
+    (address %minter_contract)
+    (list %tokens (pair address nat)))
+----
+
+One such invocation could look like: 
+
+[code]
+----
+tezos-client transfer 0 from %YOUR_ADDRESS% \
+to KT1DLif2x9BtK6pUq9ZfFVVyW5wN2kau9rkW \
+--entrypoint 'distribute_tokens_with_quorum' \
+--arg 'Pair "KT1MTnKjFSN2u4myPRBqnFuCYCPX8kTdUEnv"  { Pair "KT18fp5rcTW7mbWDmzFwjLDUhs5MeJmagDSZ" 0 ;  Pair "KT18fp5rcTW7mbWDmzFwjLDUhs5MeJmagDSZ" 1 }'
+----
+
+=== Withdrawal
+
+The withdrawal logic is very straighforward : the minter contract will send any amount associated with the `sender` address to the sender itself.
+
+.INFORMATION keep in mind that unless you change it, all fees will be associated with the implicit account deduced from the signer public key
+
+For instance, the withdraw all initial 21 tokens out of the contract:
+
+[code]
+----
+transfer 0 from %YOUR_ADDRESS% \
+to KT1MTnKjFSN2u4myPRBqnFuCYCPX8kTdUEnv \
+--entrypoint 'withdraw_all_tokens' \
+--arg 'Pair "KT18fp5rcTW7mbWDmzFwjLDUhs5MeJmagDSZ" { 0 ; 1; 2; 3; 4; 5; 6; 7; 8; 9; 10; 11; 12; 13; 14; 15; 16; 17; 18; 19; 20 }'
+----
+
+
+And to withdraw fees collected in WRAP, if any : 
+
+[code]
+----
+transfer 0 from %YOUR_ADDRESS% \
+to KT1MTnKjFSN2u4myPRBqnFuCYCPX8kTdUEnv \
+--entrypoint 'withdraw_all_tokens' \
+--arg 'Pair "KT1LRboPna9yQY9BrjtQYDS1DVxhKESK4VVd" { 0  }'
+----
 
 == Admin API
 
