@@ -172,7 +172,7 @@ to KT1DLif2x9BtK6pUq9ZfFVVyW5wN2kau9rkW \
 
 The withdrawal logic is very straighforward : the minter contract will send any amount associated with the `sender` address to the sender itself.
 
-.INFORMATION keep in mind that unless you change it, all fees will be associated with the implicit account deduced from the signer public key
+IMPORTANT: keep in mind that unless you change it, all fees will be associated with the implicit account deduced from the signer public key
 
 For instance, the withdraw all initial 21 tokens out of the contract:
 
